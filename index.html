@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="北浅_awa 个人介绍网站 — 音乐创作者 + 技术爱好者" data-i18n="site.description" data-i18n-attr="content">
+  <title data-i18n="site.title">北浅_awa</title>
+  <link rel="stylesheet" href="vendor/fonts.css">
+  <link rel="stylesheet" href="css/style.css?v=20261230b">
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <script src="vendor/echarts.min.js"></script>
+</head>
+<body>
+
+  <script>
+  (function(){
+    try{
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'img/svg/icons.svg', false);
+      xhr.send();
+      if(xhr.status === 200){
+        var div = document.createElement('div');
+        div.innerHTML = xhr.responseText;
+        div.style.display = 'none';
+        div.setAttribute('aria-hidden', 'true');
+        document.body.insertBefore(div, document.body.firstChild);
+      }
+    }catch(e){ console.warn('SVG sprite load failed:', e); }
+  })();
+  </script>
+
+  <div class="preloader" id="preloader">
+    <div class="loader-spinner" aria-label="加载中" data-i18n-aria="common.loading"></div>
+  </div>
+
+  <nav class="navbar" id="navbar" aria-label="主导航">
+    <span class="nav-brand" data-i18n="nav.brand">北浅_awa</span>
+    <div class="nav-items tab-bar" id="navItems">
+
+      <button class="nav-btn active" data-page="0" data-i18n="nav.cover"><span class="tab-icon"><svg><use href="#icon-web"/></svg></span><span class="tab-label">封面</span></button>
+      <button class="nav-btn" data-page="1" data-i18n="nav.about"><span class="tab-icon"><svg><use href="#icon-user"/></svg></span><span class="tab-label">介绍</span></button>
+      <button class="nav-btn" data-page="2" data-i18n="nav.growth"><span class="tab-icon"><svg><use href="#icon-clock"/></svg></span><span class="tab-label">成长</span></button>
+      <!-- <button class="nav-btn" data-page="3"><span class="tab-icon"><svg><use href="#icon-folder"/></svg></span><span class="tab-label">粉丝</span></button> -->
+      <button class="nav-btn" data-page="3" data-i18n="nav.projects"><span class="tab-icon"><svg><use href="#icon-folder"/></svg></span><span class="tab-label">项目</span></button>
+      <button class="nav-btn" data-page="4" data-i18n="nav.contact"><span class="tab-icon"><svg><use href="#icon-mail"/></svg></span><span class="tab-label">联系</span></button>
+      <button class="nav-btn" data-page="5" data-i18n="nav.partner"><span class="tab-icon"><svg><use href="#icon-building"/></svg></span><span class="tab-label">合作</span></button>
+      <button class="nav-btn" data-page="6" data-i18n="nav.links"><span class="tab-icon"><svg><use href="#icon-link"/></svg></span><span class="tab-label">友链</span></button>
+      <div class="nav-indicator" id="navIndicator"></div>
+    </div>
+    <div class="nav-controls">
+      <button class="music-toggle" id="musicToggle" title="播放/暂停音乐" aria-label="播放或暂停音乐">
+        <svg class="icon-play"><use href="#icon-play"/></svg>
+        <svg class="icon-pause"><use href="#icon-pause"/></svg>
+
+      </button>
+      <button class="lang-toggle" id="langToggle" title="切换语言" aria-label="切换语言">
+        <svg class="icon-globe"><use href="#icon-globe"/></svg>
+        <span class="lang-label" id="currentLangBtn">中</span>
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="lang-option active" data-lang="zh-CN">简体中文</button>
+        <button class="lang-option" data-lang="zh-TW">繁體台灣</button>
+        <button class="lang-option" data-lang="zh-HK">繁體香港</button>
+        <button class="lang-option" data-lang="en">English</button>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="切换深色/浅色模式" aria-label="切换主题">
+        <span class="icon-wrap">
+          <svg class="icon-sun"><use href="#icon-sun"/></svg>
+          <svg class="icon-moon"><use href="#icon-moon"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="page-dots" id="pageDots" aria-label="页面导航">
+    <button class="page-dot active" data-page="0" title="封面" aria-label="封面页" data-i18n-title="dot.cover"><span class="dot-tooltip">封面</span></button>
+    <button class="page-dot" data-page="1" title="介绍" aria-label="个人介绍页" data-i18n-title="dot.about"><span class="dot-tooltip">介绍</span></button>
+    <button class="page-dot" data-page="2" title="成长" aria-label="成长经历页" data-i18n-title="dot.growth"><span class="dot-tooltip">成长</span></button>
+    <!-- <button class="page-dot" data-page="3" title="粉丝" aria-label="粉丝数据页"></button> -->
+    <button class="page-dot" data-page="3" title="项目" aria-label="项目展示页" data-i18n-title="dot.projects"><span class="dot-tooltip">项目</span></button>
+    <button class="page-dot" data-page="4" title="联系" aria-label="联系方式页" data-i18n-title="dot.contact"><span class="dot-tooltip">联系</span></button>
+    <button class="page-dot" data-page="5" title="合作" aria-label="合作伙伴页" data-i18n-title="dot.partner"><span class="dot-tooltip">合作</span></button>
+    <button class="page-dot" data-page="6" title="友链" aria-label="友情链接页" data-i18n-title="dot.links"><span class="dot-tooltip">友链</span></button>
+  </nav>
+
+  <div class="bg-decor" aria-hidden="true">
+    <canvas id="bgStarsCanvas"></canvas>
+  </div>
+  <main class="snap-container" id="snapContainer">
+
+    <section class="snap-page page-cover" data-page="0">
+      <div class="bg-layer" id="bgLayer"></div>
+      <div class="mask-layer" id="maskLayer"></div>
+      <div class="text-layer" id="textLayer">
+        <h1 class="typed" id="typedText"></h1>
+        <div class="typed-sub" id="typedSub"></div>
+      </div>
+      <div class="scroll-hint" id="scrollHint">
+        <div class="mouse" aria-hidden="true"></div>
+        <span data-i18n="common.scrollDown">向下滚动</span>
+      </div>
+    </section>
+
+    <section class="snap-page page-about" data-page="1">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-user"/></svg></span>
+          <h2 data-i18n="page.about">个人介绍</h2>
+        </header>
+        <div class="about-wrap">
+          <div class="about-avatar">
+            <div class="avatar-ring">
+              <img class="avatar-inner" id="avatarInner" src="img/avatar.png" alt="头像" />
+            </div>
+            <div class="avatar-glow"></div>
+          </div>
+          <div class="about-info">
+            <h3 class="about-name" id="aboutName">北浅_awa</h3>
+            <p class="about-title" id="aboutTitle" data-i18n="about.title">UP主 · 视频创作者 · 全栈开发者 · 网络运维工程师</p>
+            <p class="about-desc" id="aboutDesc" data-i18n="about.desc">热爱音乐与视频制作，钟情于创意表达带来的无穷乐趣。创作于我而言，是两种截然不同的浪漫：代码代表严谨的逻辑，一行行语句搭建出理想中的数字天地，把天马行空的构想变为现实；音乐和影像代表感性的抒发，借由声音诉说内心所思。我在理性与感性之间找寻平衡，用心打磨每一份作品，将属于我的那份温度传递出去。</p>
+            <div class="about-tags" id="aboutTags">
+              <span class="tag" data-i18n="about.tag.video">视频创作</span>
+              <span class="tag" data-i18n="about.tag.frontend">前端开发</span>
+              <span class="tag" data-i18n="about.tag.backend">后端开发</span>
+              <span class="tag" data-i18n="about.tag.devops">网络运维</span>
+              <span class="tag" data-i18n="about.tag.devops2">DevOps</span>
+              <span class="tag" data-i18n="about.tag.js">JavaScript</span>
+              <span class="tag" data-i18n="about.tag.python">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="snap-page page-timeline" data-page="2">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-clock"/></svg></span>
+          <h2 data-i18n="page.growth">成长经历</h2>
+        </header>
+        <!-- [修改] 成长经历时间轴数据，在 timelineData 数组中增删（见 script.js） -->
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 粉丝数据页
+    <section class="snap-page page-fans" data-page="3">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-users"/></svg></span>
+          <h2>粉丝数据</h2>
+        </header>
+        <div class="fans-cards" id="fansCards"></div>
+        <div class="chart-wrap">
+          <div class="chart-title">多平台粉丝数对比</div>
+          <div id="chart-fans" class="chart-box"></div>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <section class="snap-page page-projects" data-page="3">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-folder"/></svg></span>
+          <h2 data-i18n="page.projects">我的项目</h2>
+        </header>
+        <!-- [修改] 项目数据，在 projectsData 数组中增删（见 script.js） -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section class="snap-page page-contact" data-page="4">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-mail"/></svg></span>
+          <h2 data-i18n="page.contact">联系我</h2>
+        </header>
+        <!-- [修改] 联系方式数据 → contactData 数组（见 script.js） -->
+        <div class="contact-btns" id="contactBtns"></div>
+        <p class="contact-note" data-i18n="contact.note">商务合作请备注来意</p>
+      </div>
+    </section>
+
+    <section class="snap-page page-partner" data-page="5">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-building"/></svg></span>
+          <h2 data-i18n="page.partner">合作伙伴</h2>
+        </header>
+        <!-- [修改] 分支切换按钮：企业合作 / 其他UP合作 -->
+        <div class="partner-tabs" role="tablist" aria-label="合作分类">
+          <button class="partner-tab active" data-tab="company" role="tab" aria-selected="true" data-i18n="partner.tab.company">企业合作</button>
+          <button class="partner-tab" data-tab="up" role="tab" aria-selected="false" data-i18n="partner.tab.up">其他UP合作</button>
+        </div>
+        <div class="partner-wrap">
+          <div class="partner-panel active" id="partnerPanelCompany">
+            <div class="partner-card">
+              <div class="partner-logo" id="partnerLogo"><img src="img/mushu-logo.png" alt="牧术文化" /></div>
+              <div class="partner-info">
+                <h3 class="partner-name" data-i18n="partner.name">武汉牧书文化传媒有限公司</h3>
+                <p class="partner-en" data-i18n="partner.en">Wuhan Mushu Culture Co., Ltd.</p>
+                <p class="partner-desc" data-i18n="partner.desc1">牧书文化是武汉牧书文化传媒有限公司旗下品牌。牧书文化创立于“2018年10月”，是一家专注于互联网领域的新媒体服务公司。业务范围涵盖内容创意/账号孵化/达人商务/主播运营经纪/游戏发行/效果广告等。</p>
+                <p class="partner-desc" data-i18n="partner.desc2">拥有过硬的IP孵化，优质的内容输出，运营创新，及成熟的商业化平台搭建能力。入驻了快手、抖音，西瓜视频，百家号，腾讯看点、视频号、B站、小红书等主流网络视频平台，构建了全平台的服务矩阵。</p>
+                <div class="partner-tags">
+                  <span class="tag" data-i18n="partner.tag1">社交网络与媒体</span>
+                  <span class="tag" data-i18n="partner.tag2">演出经纪</span>
+                  <span class="tag" data-i18n="partner.tag3">文化艺术</span>
+                  <span class="tag" data-i18n="partner.tag4">内容生态</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="partner-panel" id="partnerPanelUp">
+            <!-- [修改] 其他UP数据，在 partnerUps 数组中增删（见 script.js） -->
+            <div class="up-capsules" id="upCapsules"></div>
+          </div>
+          <!--
+          <div class="partner-features">
+            <div class="pf-item">
+              <span class="pf-icon"><svg><use href="#icon-music"/></svg></span>
+              <div class="pf-body">
+                <h4>音乐制作</h4>
+                <p>专业级 Hi-Res 无损音乐录制与后期处理</p>
+              </div>
+            </div>
+            <div class="pf-item">
+              <span class="pf-icon"><svg><use href="#icon-video"/></svg></span>
+              <div class="pf-body">
+                <h4>视频创作</h4>
+                <p>4K 高画质视频拍摄、剪辑与特效制作</p>
+              </div>
+            </div>
+            <div class="pf-item">
+              <span class="pf-icon"><svg><use href="#icon-palette"/></svg></span>
+              <div class="pf-body">
+                <h4>品牌策划</h4>
+                <p>文化品牌视觉设计与传播策略定制</p>
+              </div>
+            </div>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+    <section class="snap-page page-links" data-page="6">
+      <div class="page-inner">
+        <header class="page-head">
+          <span class="page-icon"><svg><use href="#icon-link"/></svg></span>
+          <h2 data-i18n="page.links">友情链接</h2>
+        </header>
+        <!--友链→friendLinks 数组script.js-->
+        <div class="links-grid" id="linksGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="filing-bar" id="filingBar" aria-hidden="true">
+    <!-- [修改] 备案信息文字：ICP 备案在前，公安备案在后，中间用“|”分隔 -->
+    <a class="icp-link" href="https://beian.miit.gov.cn/" rel="noreferrer" target="_blank"><span data-i18n="filing.icp">鄂ICP备2026064087号-1</span></a>
+    <span class="sep">|</span>
+    <a class="police-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=42122102000262" rel="noreferrer" target="_blank"><img src="img/beian-mps.png" alt="公安备案" class="beian-icon"><span data-i18n="filing.police">鄂公网安备42122102000262号</span></a>
+    <span class="sep">|</span>
+    <span data-i18n="filing.copyright">© 2026 北浅_awa</span>
+  </footer>
+
+    <audio id="bgMusic" src="music/music.flac" loop preload="metadata" autoplay muted></audio>
+  <div class="theme-overlay" id="themeOverlay" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/charts.js?v=20260920"></script>
+  <script src="script.js?v=20261230b"></script>
+</body>
+</html>
